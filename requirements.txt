@@ -1,0 +1,8 @@
+pandas>=1.5
+numpy>=1.23
+sqlalchemy>=2.0
+psycopg2-binary>=2.9
+# optional, only needed for `read_stock_history.py --plot`
+matplotlib>=3.6
+# optional, lets export_valuation_sample.py auto-load a .env file
+python-dotenv>=1.0

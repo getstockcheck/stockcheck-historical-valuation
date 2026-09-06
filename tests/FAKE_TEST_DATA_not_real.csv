@@ -1,0 +1,8 @@
+market,code,name,calc_date,pe,pb,ps,pe_pct_20y,pb_pct_20y,ps_pct_20y
+US,TEST.O,Test Fake Corp,2019-01-04,15.0,3.0,4.0,,,
+US,TEST.O,Test Fake Corp,2020-01-03,20.0,3.5,4.5,,,
+US,TEST.O,Test Fake Corp,2021-01-08,25.0,4.0,5.0,,,
+US,TEST.O,Test Fake Corp,2022-01-07,18.0,3.2,4.2,,,
+US,TEST.O,Test Fake Corp,2023-01-06,22.0,3.8,4.8,60.0,55.0,50.0
+HK,0000.HK,Test HK Fake Ltd,2019-01-04,10.0,1.0,2.0,,,
+HK,0000.HK,Test HK Fake Ltd,2023-01-06,12.0,1.2,2.2,40.0,45.0,42.0
