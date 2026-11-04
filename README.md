@@ -2,6 +2,7 @@
 
 > 📊 Full dataset (US + HK + A-shares, whole market, weekly updates, 3Y/5Y/10Y/20Y ×
 > market/industry percentiles) and interactive charts: **[https://www.getstockcheck.com](https://www.getstockcheck.com)**
+> 📝 Stock case studies built on this data: **[StockCheck Research on Substack](https://stockcheck.substack.com/)**
 
 This repo contains a small, open sample of historical valuation data — PE / PB / PS
 and their trailing historical percentiles — for the **50 largest US stocks** and
@@ -11,16 +12,16 @@ give people a minimal, dependency-light script to explore it.
 
 ## Research & Case Studies
 
-These long-form write-ups use the valuation percentile data in this repo to analyze
-individual stocks. They are published on the
+These long-form write-ups use historical valuation percentiles (the same methodology
+as this dataset) to analyze individual stocks. They are published on the
 **[StockCheck Research](https://stockcheck.substack.com/)** Substack:
 
-- [A HK$13.5bn Plot of Land, Priced by the Market at HK$366m](https://stockcheck.substack.com/p/a-hk135bn-plot-of-land-priced-by)
-  — Dynamic Holdings (00029.HK) FY2026 results: a single Shenzhen land parcel versus a deep P/B discount.
+- [Guangdong Yueyun Transportation (03399.HK) 1H 2026 Interim Report: Operating Profit +60%, but Only One Business Is Really Making Money](https://stockcheck.substack.com/p/guangdong-yueyun-transportation-03399hk)
+  — A one-off Hong Kong land resumption gain flatters the P&L while service-area operating profit falls 18.2%; PE 3.3x, PB 0.36x, and what those valuation percentiles do and don't say.
 - [P/E in the 16th Percentile, P/B in the 90th: Is Harbin Electric Cheap or Expensive?](https://stockcheck.substack.com/p/pe-in-the-16th-percentile-pb-in-the)
   — Harbin Electric (1133.HK) and how to read conflicting P/E and P/B historical percentiles.
-- [Guangdong Yueyun Transportation (03399.HK)](https://stockcheck.substack.com/p/guangdong-yueyun-transportation-03399hk)
-  — HK-listed stock valuation analysis (replace with the article's exact title and a one-line summary).
+- [A HK$13.5bn Plot of Land, Priced by the Market at HK$366m](https://stockcheck.substack.com/p/a-hk135bn-plot-of-land-priced-by)
+  — Dynamic Holdings (00029.HK) FY2026 results: a single Shenzhen land parcel versus a deep P/B discount.
 
 Subscribe to [StockCheck Research](https://stockcheck.substack.com/) for new analyses.
 
@@ -110,3 +111,5 @@ illustrative purposes.
 For the full, continuously-updated dataset across US / HK / A-share markets, with
 3Y / 5Y / 10Y / 20Y × market/industry percentile matrices and interactive charts,
 see **[getstockcheck.com](https://www.getstockcheck.com)**.
+
+Research write-ups: **[stockcheck.substack.com](https://stockcheck.substack.com/)**
