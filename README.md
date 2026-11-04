@@ -13,15 +13,19 @@ give people a minimal, dependency-light script to explore it.
 ## Research & Case Studies
 
 These long-form write-ups use historical valuation percentiles (the same methodology
-as this dataset) to analyze individual stocks. They are published on the
-**[StockCheck Research](https://stockcheck.substack.com/)** Substack:
+as this dataset) to analyze individual stocks and business models. They are published
+on the **[StockCheck Research](https://stockcheck.substack.com/)** Substack:
 
-- [Guangdong Yueyun Transportation (03399.HK) 1H 2026 Interim Report: Operating Profit +60%, but Only One Business Is Really Making Money](https://stockcheck.substack.com/p/guangdong-yueyun-transportation-03399hk)
-  — A one-off Hong Kong land resumption gain flatters the P&L while service-area operating profit falls 18.2%; PE 3.3x, PB 0.36x, and what those valuation percentiles do and don't say.
-- [P/E in the 16th Percentile, P/B in the 90th: Is Harbin Electric Cheap or Expensive?](https://stockcheck.substack.com/p/pe-in-the-16th-percentile-pb-in-the)
-  — Harbin Electric (1133.HK) and how to read conflicting P/E and P/B historical percentiles.
 - [A HK$13.5bn Plot of Land, Priced by the Market at HK$366m](https://stockcheck.substack.com/p/a-hk135bn-plot-of-land-priced-by)
   — Dynamic Holdings (00029.HK) FY2026 results: a single Shenzhen land parcel versus a deep P/B discount.
+- [P/E in the 16th Percentile, P/B in the 90th: Is Harbin Electric Cheap or Expensive?](https://stockcheck.substack.com/p/pe-in-the-16th-percentile-pb-in-the)
+  — Harbin Electric (1133.HK) and how to read conflicting P/E and P/B historical percentiles.
+- [Guangdong Yueyun Transportation (03399.HK) 1H 2026 Interim Report: Operating Profit +60%, but Only One Business Is Really Making Money](https://stockcheck.substack.com/p/guangdong-yueyun-transportation-03399hk)
+  — A one-off Hong Kong land resumption gain flatters the P&L while service-area operating profit falls 18.2%; PE 3.3x, PB 0.36x, and what those valuation percentiles do and don't say.
+- [Can Futu Become the Interactive Brokers of the Global Diaspora?](https://stockcheck.substack.com/p/can-futu-become-the-interactive-brokers)
+  — Futu (FUTU) at a 6.5x ex-cash multiple: its engineering-driven moat and the ceiling separating it from IBKR.
+- [The Toll Bridge Business: What Newspapers Were, and Where That Model Lives Now](https://stockcheck.substack.com/p/the-toll-bridge-business-what-newspapers)
+  — The mechanics of local monopolies, the myth of news content, and where unregulated tollbooths hide in modern markets.
 
 Subscribe to [StockCheck Research](https://stockcheck.substack.com/) for new analyses.
 
