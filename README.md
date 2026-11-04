@@ -9,6 +9,21 @@ and their trailing historical percentiles — for the **50 largest US stocks** a
 show the shape of the data behind [StockCheck](https://www.getstockcheck.com) and to
 give people a minimal, dependency-light script to explore it.
 
+## Research & Case Studies
+
+These long-form write-ups use the valuation percentile data in this repo to analyze
+individual stocks. They are published on the
+**[StockCheck Research](https://stockcheck.substack.com/)** Substack:
+
+- [A HK$13.5bn Plot of Land, Priced by the Market at HK$366m](https://stockcheck.substack.com/p/a-hk135bn-plot-of-land-priced-by)
+  — Dynamic Holdings (00029.HK) FY2026 results: a single Shenzhen land parcel versus a deep P/B discount.
+- [P/E in the 16th Percentile, P/B in the 90th: Is Harbin Electric Cheap or Expensive?](https://stockcheck.substack.com/p/pe-in-the-16th-percentile-pb-in-the)
+  — Harbin Electric (1133.HK) and how to read conflicting P/E and P/B historical percentiles.
+- [Guangdong Yueyun Transportation (03399.HK)](https://stockcheck.substack.com/p/guangdong-yueyun-transportation-03399hk)
+  — HK-listed stock valuation analysis (replace with the article's exact title and a one-line summary).
+
+Subscribe to [StockCheck Research](https://stockcheck.substack.com/) for new analyses.
+
 ## What's in here
 
 ```
