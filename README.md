@@ -104,6 +104,14 @@ python scripts/read_stock_history.py 0700.HK --plot pe   # optional, needs matpl
 - This is historical data for research/education purposes — **not investment
   advice**, and not guaranteed to be free of gaps or vendor data errors.
 
+## Related Guides & Live Benchmarks
+
+- [Historical valuation percentile methodology (3Y / 5Y / 10Y / 20Y)](https://www.getstockcheck.com/en/guides/historical-valuation-percentile-explained/)
+- [Major market index valuation percentiles (US, HK, China)](https://www.getstockcheck.com/en/index_valuation.html)
+- [Altman Z-Score & Beneish M-Score for China & HK stocks](https://www.getstockcheck.com/en/guides/beneish-m-score-altman-z-score-china-hong-kong/)
+- [Data sources & scoring methodology (CNINFO, HKEXnews, SEC EDGAR)](https://www.getstockcheck.com/en/guides/stockcheck-methodology-data-sources/)
+- [StockCheck vs. Simply Wall St vs. GuruFocus](https://www.getstockcheck.com/en/guides/stockcheck-vs-simply-wall-st-vs-gurufocus/)
+
 ## License
 
 Code in this repo is released under the [MIT License](LICENSE). The sample data
