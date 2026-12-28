@@ -1,127 +1,170 @@
-# Historical Valuation Percentiles — Sample Dataset (US & HK, Top 50 by Market Cap)
+**English** | [简体中文](README_ZH.md)
 
-> 📊 Full dataset (US + HK + A-shares, whole market, weekly updates, 3Y/5Y/10Y/20Y ×
-> market/industry percentiles) and interactive charts: **[https://www.getstockcheck.com](https://www.getstockcheck.com)**
-> 📝 Stock case studies built on this data: **[StockCheck Research on Substack](https://stockcheck.substack.com/)**
+# Historical Valuation Percentiles — 20-Year US & HK Sample Dataset
 
-This repo contains a small, open sample of historical valuation data — PE / PB / PS
-and their trailing historical percentiles — for the **50 largest US stocks** and
-**50 largest HK stocks** by market cap, going back up to **20 years**. It's meant to
-show the shape of the data behind [StockCheck](https://www.getstockcheck.com) and to
-give people a minimal, dependency-light script to explore it.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
+[![Dataset: 83,493 Rows](https://img.shields.io/badge/Rows-83%2C493_weekly-16A34A)](sample_data/valuation_percentile_sample_20y.csv)
+[![Coverage: 100 US & HK Stocks](https://img.shields.io/badge/Coverage-50_US_%2B_50_HK-0F172A)](sample_data/README.md)
+[![PyPI](https://img.shields.io/badge/PyPI-stockcheck--valuation-3775A9?logo=pypi&logoColor=white)](https://pypi.org/project/stockcheck-valuation/)
+[![Hugging Face](https://img.shields.io/badge/Hugging_Face-Dataset-FFD21E?logo=huggingface&logoColor=000)](https://huggingface.co/datasets/stockcheck/stock-valuation-quantile-cn-hk-us)
+[![Kaggle](https://img.shields.io/badge/Kaggle-Dataset-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/getstockcheck/stock-valuation-quantile-cn-hk-us)
 
-## Research & Case Studies
+Open, ready-to-run **20-year weekly historical valuation dataset (`PE` / `PB` / `PS` + causal rolling percentiles)** for the **50 largest US stocks** and **50 largest HK stocks** (`83,493` rows, `2006-09-08` to `2026-09-04`), plus zero-DB Python scripts for screening, dual-panel charting, and mean-reversion research.
 
-These long-form write-ups use historical valuation percentiles (the same methodology
-as this dataset) to analyze individual stocks and business models. They are published
-on the **[StockCheck Research](https://stockcheck.substack.com/)** Substack:
+> 📊 Full continuously updated coverage (**~14,600 US, HK & China A-share stocks**, `3Y / 5Y / 10Y / 20Y` × market & industry percentiles, forensic red-flag checks, and 128 index thermometers): **[getstockcheck.com](https://www.getstockcheck.com/en/)**
 
-- [A HK$13.5bn Plot of Land, Priced by the Market at HK$366m](https://stockcheck.substack.com/p/a-hk135bn-plot-of-land-priced-by)
-  — Dynamic Holdings (00029.HK) FY2026 results: a single Shenzhen land parcel versus a deep P/B discount.
-- [P/E in the 16th Percentile, P/B in the 90th: Is Harbin Electric Cheap or Expensive?](https://stockcheck.substack.com/p/pe-in-the-16th-percentile-pb-in-the)
-  — Harbin Electric (1133.HK) and how to read conflicting P/E and P/B historical percentiles.
-- [Guangdong Yueyun Transportation (03399.HK) 1H 2026 Interim Report: Operating Profit +60%, but Only One Business Is Really Making Money](https://stockcheck.substack.com/p/guangdong-yueyun-transportation-03399hk)
-  — A one-off Hong Kong land resumption gain flatters the P&L while service-area operating profit falls 18.2%; PE 3.3x, PB 0.36x, and what those valuation percentiles do and don't say.
-- [Can Futu Become the Interactive Brokers of the Global Diaspora?](https://stockcheck.substack.com/p/can-futu-become-the-interactive-brokers)
-  — Futu (FUTU) at a 6.5x ex-cash multiple: its engineering-driven moat and the ceiling separating it from IBKR.
-- [The Toll Bridge Business: What Newspapers Were, and Where That Model Lives Now](https://stockcheck.substack.com/p/the-toll-bridge-business-what-newspapers)
-  — The mechanics of local monopolies, the myth of news content, and where unregulated tollbooths hide in modern markets.
+![Tencent 0700.HK vs Apple AAPL.O 20-Year PE Valuation Percentile Bands](assets/valuation_bands_preview.png)
 
-Subscribe to [StockCheck Research](https://stockcheck.substack.com/) for new analyses.
+---
 
-## What's in here
+## 30-Second Zero-Setup Quick Start
 
+No database, no API key, no signup — load the CSV straight from GitHub in 3 lines:
+
+```python
+import pandas as pd
+
+url = "https://raw.githubusercontent.com/getstockcheck/stockcheck-historical-valuation/main/sample_data/valuation_percentile_sample_20y.csv"
+df = pd.read_csv(url, parse_dates=["calc_date"])
+latest = df.sort_values("calc_date").groupby("code").tail(1)
+print(latest[latest["pe_pct_20y"] <= 20].sort_values("pe_pct_20y")[["market", "code", "name", "pe", "pe_pct_20y"]].head(10))
 ```
+
+---
+
+## Snapshot Highlights (`2026-09-04`)
+
+Generated directly from `sample_data/valuation_percentile_sample_20y.csv` via `examples/screen_historical_lows.py`:
+
+**Lowest Trailing PE 20Y Percentiles**
+
+| Market | Code | Company | Trailing PE | PE 20Y Pct | Trailing PB | PB 20Y Pct |
+|---|---|---|---:|---:|---:|---:|
+| HK | `2628.HK` | CHINA LIFE | 3.09 | **0.3%** | 1.53 | 10.2% |
+| US | `AMZN.O` | Amazon.com | 20.60 | **0.6%** | 5.10 | 0.3% |
+| US | `GOOG.O` | Alphabet C | 16.80 | **0.8%** | 6.40 | 73.5% |
+| US | `GOOGL.O` | Alphabet A | 17.00 | **1.0%** | 6.50 | 76.3% |
+| HK | `2318.HK` | PING AN | 5.67 | **1.1%** | 0.96 | 13.3% |
+| HK | `1276.HK` | HENGRUI PHARMA | 34.80 | **1.5%** | 4.72 | 1.5% |
+
+**Highest Trailing PE 20Y Percentiles**
+
+| Market | Code | Company | Trailing PE | PE 20Y Pct | Trailing PB | PB 20Y Pct |
+|---|---|---|---:|---:|---:|---:|
+| HK | `0992.HK` | LENOVO GROUP | 64.00 | **99.4%** | 7.10 | 99.8% |
+| HK | `0300.HK` | MIDEA GROUP | 15.10 | **97.1%** | 3.14 | 99.0% |
+| US | `ASML.O` | ASML Holding | 54.00 | **96.3%** | 26.50 | 94.7% |
+| US | `DELL.N` | Dell Technologies | 29.90 | **96.0%** | -238.59 | NaN |
+| US | `CSCO.O` | Cisco Systems | 32.50 | **95.9%** | 8.60 | 98.6% |
+| US | `MRK.N` | Merck | 117.00 | **95.7%** | 8.80 | 97.4% |
+
+---
+
+## Causal Mean-Reversion Diagnostic (Forward 52W Multiple Drift)
+
+Running `python examples/percentile_mean_reversion_study.py --metric pe --horizon-weeks 52` across all `100` tickers (zero look-ahead — each observation is bucketed strictly by its own trailing causal percentile):
+
+| `pe_pct_20y` Quintile | Observations | Tickers | Median Fwd 52W PE Chg | Median Pct Drift | % Expanded |
+|---|---:|---:|---:|---:|---:|
+| `0–20%` | 19,473 | 90 | **+10.6%** | +12.1 pt | 62.0% |
+| `20–40%` | 11,951 | 90 | **+3.9%** | +7.2 pt | 54.0% |
+| `40–60%` | 10,686 | 90 | **+0.0%** | +0.0 pt | 49.9% |
+| `60–80%` | 11,040 | 88 | **-5.1%** | -7.0 pt | 43.4% |
+| `80–100%` | 14,193 | 83 | **-17.2%** | -14.6 pt | 32.0% |
+
+*Note: This measures forward **valuation-multiple mean-reversion**, not total stock price return.*
+
+---
+
+## Runnable Examples & Repository Layout
+
+```text
+assets/
+  valuation_bands_preview.png              ← generated dual-panel 20Y chart (0700.HK vs AAPL.O)
+examples/
+  screen_historical_lows.py                ← zero-DB CLI screener (low/high percentile extremes)
+  plot_valuation_band.py                   ← publication-grade dual-panel valuation band plotter
+  percentile_mean_reversion_study.py       ← causal quintile forward 52W multiple-drift study
 sample_data/
-  valuation_percentile_sample_20y.csv   ← generated sample (see below)
+  README.md                                ← complete CSV data dictionary
+  valuation_percentile_sample_20y.csv      ← 83,493 weekly rows (50 US + 50 HK, 2006–2026)
 scripts/
-  export_valuation_sample.py            ← regenerates the CSV from a Postgres DB
-  read_stock_history.py                 ← minimal reader: look up one stock's history
+  read_stock_history.py                    ← minimal single-ticker reader (+ optional --plot)
+  export_valuation_sample.py               ← Postgres exporter template (reads creds from env vars)
 tests/
-  FAKE_TEST_DATA_not_real.csv           ← fabricated numbers, for testing the reader only
+  test_examples.py                         ← unittest suite covering reader, screener, study & chart
+  FAKE_TEST_DATA_not_real.csv              ← synthetic rows for isolated reader testing
 ```
 
-## CSV schema
+```bash
+pip install pandas numpy matplotlib
 
-| column         | meaning                                                        |
-|----------------|-----------------------------------------------------------------|
-| `market`       | `US` or `HK`                                                    |
-| `code`         | ticker, e.g. `AAPL.O`, `0700.HK`                                 |
-| `name`         | short company name                                               |
-| `calc_date`    | weekly valuation date (Fridays)                                  |
-| `pe` / `pb` / `ps` | trailing P/E, P/B, P/S                                       |
-| `pe_pct_20y` / `pb_pct_20y` / `ps_pct_20y` | that week's value's percentile rank (0–100) within the stock's own trailing history (up to 20y, less for newer listings) |
+# 1. Inspect a single stock's trailing 20Y history
+python scripts/read_stock_history.py 0700.HK
 
-A percentile of `85` for `pe_pct_20y` means: at that date, the stock's PE was higher
-than 85% of its own historical PE readings over the trailing window — i.e.
-richly valued *relative to its own history*, not relative to the market.
+# 2. Screen US & HK stocks at historical valuation lows / highs
+python examples/screen_historical_lows.py --market ALL --mode low --top 10
+python examples/screen_historical_lows.py --market HK --metric pb --mode low --threshold 25
 
-## Regenerating the sample
+# 3. Generate a dual-panel valuation band chart for any tickers in the CSV
+python examples/plot_valuation_band.py --codes 0700.HK AAPL.O --metric pe --out my_band.png
 
-`scripts/export_valuation_sample.py` pulls the top-N-by-market-cap tickers and their
-cleaned valuation history from a Postgres database and computes the percentiles
-locally (see the script's docstring for the exact tables it expects and the
-environment variables it reads for DB credentials — **no credentials are ever
-hard-coded**). It's meant to be run against your own data pipeline, not against
-this repo's data alone.
+# 4. Run the causal 20Y percentile quintile mean-reversion diagnostic
+python examples/percentile_mean_reversion_study.py --metric pe --horizon-weeks 52
+
+# 5. Run unit tests
+python -m unittest discover -s tests -v
+```
+
+### Regenerating from Your Own Postgres DB
+
+`scripts/export_valuation_sample.py` documents the exact schema and reads credentials strictly from environment variables (or a gitignored `.env`):
 
 ```bash
 pip install -r requirements.txt
-
-# option A: export env vars directly in your shell
-export STOCKCHECK_DB_USER=...
-export STOCKCHECK_DB_PASSWORD=...
-
-# option B: copy .env.example → .env in the repo root, fill in real values,
-# and just run the script from the repo root — it auto-loads .env for you
-# (requires python-dotenv, already in requirements.txt). .env is gitignored.
-cp .env.example .env   # then edit .env
-
+cp .env.example .env   # fill in STOCKCHECK_DB_USER / STOCKCHECK_DB_PASSWORD
 python scripts/export_valuation_sample.py --top-n 50 --years 20
 ```
 
-## Using the sample
+---
 
-```bash
-pip install pandas
-python scripts/read_stock_history.py AAPL.O
-python scripts/read_stock_history.py 0700.HK --plot pe   # optional, needs matplotlib
-```
+## CSV Schema & Methodology Notes
 
-## Methodology notes / limitations
+| Column | Meaning |
+|---|---|
+| `market` | `US` or `HK` |
+| `code` | Ticker symbol, e.g., `AAPL.O`, `0700.HK` |
+| `name` | Short company name |
+| `calc_date` | Weekly Friday snapshot date (`2006-09-08` to `2026-09-04`) |
+| `pe` / `pb` / `ps` | Trailing P/E, P/B, P/S multiples |
+| `pe_pct_20y` / `pb_pct_20y` / `ps_pct_20y` | Causal trailing percentile rank (`0–100`) vs. the stock's own prior history (up to 20Y) |
 
-- The percentile here is a **simplified, causal rolling-window** calculation
-  (percentile of each week's value against that stock's own trailing history up to
-  that week), implemented in `export_valuation_sample.py`. It is *not* the full
-  production engine behind getstockcheck.com, which also computes full-market
-  cross-sectional percentiles, industry-relative percentiles, and special handling
-  for dividend/buyback yields. Treat this as a representative sample, not a
-  1:1 reproduction of the site's methodology.
-- Negative PE/PB/PS values are excluded from the percentile sample pool (loss-making
-  periods), consistent with how the metric is normally interpreted.
-- Newer listings will have `NaN` percentiles until enough history accumulates
-  (fewer than ~1 year of weekly points).
-- This is historical data for research/education purposes — **not investment
-  advice**, and not guaranteed to be free of gaps or vendor data errors.
+- **Causal rolling window (no look-ahead):** Each week's percentile compares against only observations on or before that date.
+- **Simplified sample calculation:** Full production scoring on [getstockcheck.com](https://www.getstockcheck.com/en/) additionally computes full-market & industry-relative percentiles, Altman Z-Score, Beneish M-Score, and dividend/buyback yields.
+- **Exclusions:** Non-positive multiples (`<= 0`) are excluded from percentile pools; newer listings emit `NaN` until ~1 year of weekly history accumulates.
+- **Disclaimer:** Historical data and scripts are provided strictly for **research and educational purposes only — not investment advice**, and are not guaranteed to be free of gaps or vendor data errors.
 
-## Related Guides & Live Benchmarks
+---
 
+## Open Data Ecosystem & Related Guides
+
+**Datasets & Packages**
+- PyPI package: [`stockcheck-valuation`](https://pypi.org/project/stockcheck-valuation/)
+- Hugging Face dataset: [`stockcheck/stock-valuation-quantile-cn-hk-us`](https://huggingface.co/datasets/stockcheck/stock-valuation-quantile-cn-hk-us)
+- Kaggle datasets: [CN/HK/US Valuation Quantiles](https://www.kaggle.com/datasets/getstockcheck/stock-valuation-quantile-cn-hk-us) · [Global Index Percentiles (20Y)](https://www.kaggle.com/datasets/getstockcheck/global-index-valuation-percentiles-pepb-20y)
+
+**Related Guides & Live Benchmarks**
 - [Historical valuation percentile methodology (3Y / 5Y / 10Y / 20Y)](https://www.getstockcheck.com/en/guides/historical-valuation-percentile-explained/)
 - [Major market index valuation percentiles (US, HK, China)](https://www.getstockcheck.com/en/index_valuation.html)
 - [Altman Z-Score & Beneish M-Score for China & HK stocks](https://www.getstockcheck.com/en/guides/beneish-m-score-altman-z-score-china-hong-kong/)
 - [Data sources & scoring methodology (CNINFO, HKEXnews, SEC EDGAR)](https://www.getstockcheck.com/en/guides/stockcheck-methodology-data-sources/)
 - [StockCheck vs. Simply Wall St vs. GuruFocus](https://www.getstockcheck.com/en/guides/stockcheck-vs-simply-wall-st-vs-gurufocus/)
 
+---
+
 ## License
 
-Code in this repo is released under the [MIT License](LICENSE). The sample data
-itself is derived from third-party market data sources and is provided as-is for
-illustrative purposes.
+Code is released under the [MIT License](LICENSE). Sample data is derived from public market data sources and provided as-is for illustrative and research use.
 
-## More
-
-For the full, continuously-updated dataset across US / HK / A-share markets, with
-3Y / 5Y / 10Y / 20Y × market/industry percentile matrices and interactive charts,
-see **[getstockcheck.com](https://www.getstockcheck.com)**.
-
-Research write-ups: **[stockcheck.substack.com](https://stockcheck.substack.com/)**
+If this dataset or causal percentile code saves you time in your quantitative or value-investing research, a ⭐ helps others discover it.
