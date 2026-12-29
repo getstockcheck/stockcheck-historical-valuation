@@ -3,6 +3,7 @@
 # Historical Valuation Percentiles — 20-Year US & HK Sample Dataset
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25740349.svg)](https://doi.org/10.5281/zenodo.25740349)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
 [![Dataset: 83,493 Rows](https://img.shields.io/badge/Rows-83%2C493_weekly-16A34A)](sample_data/valuation_percentile_sample_20y.csv)
 [![Coverage: 100 US & HK Stocks](https://img.shields.io/badge/Coverage-50_US_%2B_50_HK-0F172A)](sample_data/README.md)
@@ -160,6 +161,31 @@ python scripts/export_valuation_sample.py --top-n 50 --years 20
 - [Altman Z-Score & Beneish M-Score for China & HK stocks](https://www.getstockcheck.com/en/guides/beneish-m-score-altman-z-score-china-hong-kong/)
 - [Data sources & scoring methodology (CNINFO, HKEXnews, SEC EDGAR)](https://www.getstockcheck.com/en/guides/stockcheck-methodology-data-sources/)
 - [StockCheck vs. Simply Wall St vs. GuruFocus](https://www.getstockcheck.com/en/guides/stockcheck-vs-simply-wall-st-vs-gurufocus/)
+
+---
+
+## Citation
+
+If you use this dataset or causal percentile scripts in research, teaching, or publications, please cite the archived CERN Zenodo release (`v1.0.0`):
+
+**APA**
+> Weng, T. (2026). *StockCheck 20-Year Historical Valuation Percentiles Dataset (US & Hong Kong Top 100 Equities, 2006–2026)* (Version v1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25740349
+
+**BibTeX**
+```bibtex
+@dataset{weng_2026_stockcheck_20y_valuation,
+  author       = {Weng, Tianhang},
+  title        = {{StockCheck 20-Year Historical Valuation Percentiles Dataset (US \& Hong Kong Top 100 Equities, 2006--2026)}},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25740349},
+  url          = {https://doi.org/10.5281/zenodo.25740349}
+}
+```
+
+*Concept DOI (always resolves to the latest version): `10.5281/zenodo.25740348`.*
 
 ---
 
