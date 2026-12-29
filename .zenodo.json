@@ -1,0 +1,48 @@
+{
+  "title": "StockCheck 20-Year Historical Valuation Percentiles Dataset (US & Hong Kong Top 100 Equities, 2006–2026)",
+  "upload_type": "dataset",
+  "description": "<p>Open, causal 20-year weekly historical valuation dataset (trailing P/E, P/B, P/S multiples and rolling causal historical percentiles) covering the 50 largest US equities and 50 largest Hong Kong equities (83,493 weekly rows, 2006-09-08 to 2026-09-04), accompanied by zero-database Python screening, visualization, and mean-reversion diagnostic scripts.</p><p><strong>Methodology &amp; Live Benchmarks:</strong> Full methodology documentation is published at <a href=\"https://www.getstockcheck.com/en/guides/historical-valuation-percentile-explained/\">StockCheck Historical Valuation Percentile Guide</a>. Continuous weekly updates across ~14,600 China A-share, Hong Kong, and US equities (citing primary statutory filings from CNINFO, HKEXnews, and SEC EDGAR) are available at <a href=\"https://www.getstockcheck.com/en/\">StockCheck (getstockcheck.com)</a>, alongside free interactive calculators including the <a href=\"https://www.getstockcheck.com/en/tools/ah-premium-calculator/\">A+H Share Premium &amp; US-ADR Parity Calculator</a>.</p><p><em>Disclaimer: Provided strictly for academic research and educational purposes only; not investment advice.</em></p>",
+  "creators": [
+    {
+      "name": "Weng, Tianhang",
+      "affiliation": "StockCheck"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "equity valuation",
+    "historical valuation percentiles",
+    "P/E ratio",
+    "P/B ratio",
+    "P/S ratio",
+    "quantitative finance",
+    "value investing",
+    "US stocks",
+    "Hong Kong stocks",
+    "mean reversion",
+    "financial dataset",
+    "causal rolling window"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://www.getstockcheck.com/en/guides/historical-valuation-percentile-explained/",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://www.getstockcheck.com/en/",
+      "relation": "isDerivedFrom"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://www.getstockcheck.com/en/tools/ah-premium-calculator/",
+      "relation": "isSupplementTo"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://pypi.org/project/stockcheck-valuation/",
+      "relation": "isSupplementedBy"
+    }
+  ]
+}
