@@ -3,6 +3,7 @@
 # 美股与港股 20 年历史估值分位开源数据集（StockCheck 示例库）
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25740349.svg)](https://doi.org/10.5281/zenodo.25740349)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
 [![Dataset: 83,493 Rows](https://img.shields.io/badge/数据量-83%2C493_周频行-16A34A)](sample_data/valuation_percentile_sample_20y.csv)
 [![Coverage: 100 US & HK Stocks](https://img.shields.io/badge/覆盖范围-50美股_%2B_50港股-0F172A)](sample_data/README.md)
@@ -126,6 +127,31 @@ python scripts/export_valuation_sample.py --top-n 50 --years 20
 - Hugging Face 数据集：[`stockcheck/stock-valuation-quantile-cn-hk-us`](https://huggingface.co/datasets/stockcheck/stock-valuation-quantile-cn-hk-us)
 - Kaggle 数据集：[CN/HK/US Valuation Quantiles](https://www.kaggle.com/datasets/getstockcheck/stock-valuation-quantile-cn-hk-us) · [全球主要指数 20 年估值分位](https://www.kaggle.com/datasets/getstockcheck/global-index-valuation-percentiles-pepb-20y)
 - 方法论与在线工具：[估值分位数说明](https://www.getstockcheck.com/en/guides/historical-valuation-percentile-explained/) · [主要指数估值温度计](https://www.getstockcheck.com/en/index_valuation.html) · [数据来源与方法论](https://www.getstockcheck.com/en/guides/stockcheck-methodology-data-sources/)
+
+---
+
+## 引用方式（Citation）
+
+如在学术研究、课程教学或量化报告中使用本数据集或无未来函数分位脚本，请引用 CERN Zenodo 归档版本（`v1.0.0`）：
+
+**APA**
+> Weng, T. (2026). *StockCheck 20-Year Historical Valuation Percentiles Dataset (US & Hong Kong Top 100 Equities, 2006–2026)* (Version v1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25740349
+
+**BibTeX**
+```bibtex
+@dataset{weng_2026_stockcheck_20y_valuation,
+  author       = {Weng, Tianhang},
+  title        = {{StockCheck 20-Year Historical Valuation Percentiles Dataset (US \& Hong Kong Top 100 Equities, 2006--2026)}},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25740349},
+  url          = {https://doi.org/10.5281/zenodo.25740349}
+}
+```
+
+*Concept DOI（永久指向最新版本）：`10.5281/zenodo.25740348`。*
 
 ---
 
